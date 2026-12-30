@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Pokladna</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pokladna">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<main class="view" id="lock" hidden>
+  <form novalidate>
+    <h2>Zadejte PIN</h2>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="PIN">
+    <p class="err" id="pinerr" role="alert"></p>
+    <button class="main">Odemknout</button>
+  </form>
+</main>
+
+<main class="view" id="pad" hidden>
+  <header><h1>QR pokladna</h1><button class="link" id="open">Peněženky</button></header>
+  <p class="note" id="instal" hidden></p>
+  <button class="pick" data-pick aria-haspopup="dialog" hidden></button>
+  <div class="warn" data-warn hidden></div>
+  <div id="out" class="amt" role="status" aria-label="Částka"></div>
+  <div id="keys"></div>
+  <p class="err" id="paderr" role="alert" hidden></p>
+  <button class="main" id="make">Vytvořit QR</button>
+</main>
+
+<main class="view" id="pay" hidden>
+  <div class="amt" id="sum"></div>
+  <p id="hint"></p>
+  <div class="warn" data-warn hidden></div>
+  <div id="qr"></div>
+  <p id="state" role="status"></p>
+  <p id="info"></p>
+  <button id="confirm" hidden>Peníze dorazily</button>
+  <p class="err" id="payerr" role="alert" hidden></p>
+  <button class="link" id="undo" hidden>Vzít potvrzení zpět</button>
+  <button class="link" id="cancel">Zrušit platbu</button>
+  <button class="main" id="back">Zpět</button>
+</main>
+
+<main class="view" id="over" hidden>
+  <header><h1>Peněženky</h1><button class="link" id="close">Pokladna</button></header>
+  <button class="pick" data-pick aria-haspopup="dialog" hidden></button>
+  <div class="warn" data-warn hidden></div>
+  <div id="list" class="view-list"></div>
+  <section id="prenos">
+    <h2>Nastavení</h2>
+    <p class="note">Účty si můžete přenést z jiného zařízení nebo do něj. Platby v souboru nejsou. Vše je uložené jen v tomto telefonu.</p>
+    <div class="acts"><button id="exportuj">Uložit do souboru</button><button id="importuj">Načíst ze souboru</button></div>
+    <p id="prenosinfo" role="status" hidden></p>
+    <input id="soubor" type="file" accept=".json,application/json" hidden>
+  </section>
+  <p class="err" id="overerr" role="alert"></p>
+  <div class="foot"><button id="reload">Načíst znovu</button><button id="lockbtn">Zamknout</button></div>
+</main>
+<main class="view" id="acc" hidden>
+  <header><h1 id="acctitle">Nový účet</h1><button class="link" id="accback">Zpět</button></header>
+  <form novalidate>
+    <label>Banka<select id="abanka"></select></label>
+    <label><span id="acislolabel">Číslo účtu</span><input id="acislo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60"></label>
+    <label id="amenabox">Měna<select id="amena"><option value="CZK">Kč</option><option value="EUR">EUR</option></select></label>
+    <label id="amajitelbox" hidden>Jméno majitele účtu<input id="amajitel" autocomplete="off" maxlength="70"></label>
+    <label>Název v aplikaci<input id="anazev" autocomplete="off" maxlength="24"></label>
+    <p class="note" id="apozn"></p>
+    <p class="err" id="accerr" role="alert"></p>
+    <button class="main" id="accsave">Uložit účet</button>
+  </form>
+  <button class="link" id="accdel" hidden>Odebrat účet</button>
+</main>
+<dialog id="sheet" aria-labelledby="sheettitle">
+  <header><h1 id="sheettitle">Kam mají peníze přijít</h1><button class="link" id="sheetclose">Zavřít</button></header>
+  <div id="choices"></div>
+  <button id="addacc">Přidat bankovní účet</button>
+</dialog>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
